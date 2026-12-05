@@ -1,0 +1,24 @@
+<section id="subjects" class="bg-paper p-8 sm:p-14 min-h-[70vh]">
+  <div class="text-center max-w-6xl mx-auto">
+    <p class="text-xs font-mono uppercase tracking-widest text-gold mb-2">Subjects</p>
+    <h2 class="text-3xl sm:text-4xl font-bn-serif font-bold text-ink mb-4 font-bengali">বিষয়সমূহ</h2>
+
+    <p class="text-base text-ink/60 mb-2 font-bengali">
+      ফ্রি অনলাইন পরীক্ষা। নিজের প্রস্তুতি যাচাই করুন। প্রতিদিন নতুন চ্যালেঞ্জ গ্রহণ করুন এবং দক্ষতা বাড়ান।
+    </p>
+    <p class="text-base text-ink/60 mb-10 font-bengali">
+      পরীক্ষার জন্য বা প্রস্তুতি নেয়ার জন্য বিষয় নির্বাচন করুন।
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+      <% subjects.forEach(subject => { %>
+        <a href="/subject/<%= subject %>"
+           class="flex flex-col items-center justify-center bg-white border border-line shadow-sm rounded-xl p-7 text-center font-semibold text-ink
+                  hover:border-gold hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+          <i class="fas fa-book-open text-3xl text-gold mb-3"></i>
+          <%= subject.charAt(0).toUpperCase() + subject.slice(1) %>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>

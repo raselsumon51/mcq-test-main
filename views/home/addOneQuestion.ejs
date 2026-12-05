@@ -1,0 +1,64 @@
+<div class="max-w-2xl mx-auto px-4 py-10">
+
+  <div class="mb-6">
+    <p class="text-xs font-mono uppercase tracking-widest text-gold mb-1">Append Question</p>
+    <h1 class="text-2xl font-bn-serif font-semibold text-ink">একটি প্রশ্ন যোগ করুন</h1>
+    <% if (exam) { %>
+      <p class="text-sm text-ink/50 mt-1"><%= exam.examName %> &middot; বর্তমানে <span class="font-mono text-ink"><%= currentCount %></span>টি প্রশ্ন আছে</p>
+    <% } %>
+  </div>
+
+  <% if (added) { %>
+    <div class="mb-6 flex items-center gap-2 rounded-lg border border-leaf/30 bg-leaf/10 px-4 py-3 text-sm text-leaf">
+      <i class="fas fa-circle-check"></i> প্রশ্নটি সফলভাবে যোগ হয়েছে। আরেকটি যোগ করতে পারেন।
+    </div>
+  <% } %>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="mb-6 flex items-start gap-2 rounded-lg border border-brick/30 bg-brick/10 px-4 py-3 text-sm text-brick">
+      <i class="fas fa-circle-exclamation mt-0.5"></i> <%= error %>
+    </div>
+  <% } %>
+
+  <% const p = typeof prefill !== 'undefined' && prefill ? prefill : {}; %>
+  <form action="/exam/<%= examId %>" method="POST" class="bg-white rounded-xl border border-line shadow-sm p-5 sm:p-6 space-y-4">
+    <input type="hidden" name="examId" value="<%= examId %>">
+
+    <div>
+      <label for="question1" class="block text-sm font-semibold text-ink mb-2">প্রশ্ন</label>
+      <textarea class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm shadow-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none"
+        id="question1" name="question1" rows="3" placeholder="প্রশ্নটি এখানে লিখুন" required><%= p.question1 || '' %></textarea>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correct_answer_1" value="a" class="h-4 w-4 accent-ink" <%= p.correct_answer_1 === 'a' ? 'checked' : '' %> required>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_a_1" value="<%= p.option_a_1 || '' %>" placeholder="অপশন ক" required>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correct_answer_1" value="b" class="h-4 w-4 accent-ink" <%= p.correct_answer_1 === 'b' ? 'checked' : '' %>>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_b_1" value="<%= p.option_b_1 || '' %>" placeholder="অপশন খ" required>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correct_answer_1" value="c" class="h-4 w-4 accent-ink" <%= p.correct_answer_1 === 'c' ? 'checked' : '' %>>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_c_1" value="<%= p.option_c_1 || '' %>" placeholder="অপশন গ" required>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correct_answer_1" value="d" class="h-4 w-4 accent-ink" <%= p.correct_answer_1 === 'd' ? 'checked' : '' %>>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_d_1" value="<%= p.option_d_1 || '' %>" placeholder="অপশন ঘ" required>
+      </div>
+    </div>
+    <p class="text-xs text-ink/40">রেডিও বাটনে ক্লিক করে সঠিক উত্তর চিহ্নিত করুন।</p>
+
+    <div>
+      <label for="explanation_1" class="block text-sm font-semibold text-ink mb-2">ব্যাখ্যা <span class="text-ink/40 font-normal">(ঐচ্ছিক)</span></label>
+      <textarea class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm shadow-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none"
+        id="explanation_1" name="explanation_1" rows="2" placeholder="উত্তর দেখানোর সময় এই ব্যাখ্যাটি দেখানো হবে (থাকলে)"><%= p.explanation_1 || '' %></textarea>
+    </div>
+
+    <div class="text-center pt-2">
+      <button type="submit" class="px-8 py-2.5 bg-ink text-white font-semibold rounded-xl shadow-md hover:bg-ink-2 transition">
+        প্রশ্ন যোগ করুন
+      </button>
+    </div>
+  </form>
+</div>

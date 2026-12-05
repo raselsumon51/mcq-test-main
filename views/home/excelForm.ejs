@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Import via Excel — ExamPointBD</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="bg-paper">
+
+  <div class="flex justify-center items-center min-h-screen px-4">
+    <form action="/excel/<%= examId %>/" method="POST" enctype="multipart/form-data"
+          class="bg-white rounded-2xl shadow-md border border-line overflow-hidden w-full max-w-md">
+
+      <div class="bg-ink text-white text-center p-5">
+        <p class="text-xs font-mono uppercase tracking-widest text-gold-light mb-1">Bulk Import</p>
+        <h3 class="text-xl font-display font-semibold">Import Questions via Excel</h3>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-ink/70 mb-1.5">Excel file</label>
+          <input type="file" name="excel" required
+            class="w-full text-sm text-ink/70 border border-line rounded-lg cursor-pointer bg-paper focus:outline-none focus:ring-1 focus:ring-ink file:mr-3 file:py-2 file:px-4 file:border-0 file:bg-ink file:text-white file:text-sm file:font-medium">
+        </div>
+        <p class="text-xs text-ink/40">Expected columns: Question, Option_A, Option_B, Option_C, Option_D, Answer, and optionally Explanation.</p>
+
+        <input type="hidden" name="examId" value="<%= examId %>">
+
+        <button type="submit" class="w-full py-3 bg-ink text-white text-sm font-semibold rounded-lg shadow-md hover:bg-ink-2 transition">
+          Upload Excel
+        </button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

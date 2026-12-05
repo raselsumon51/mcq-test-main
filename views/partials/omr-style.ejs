@@ -1,0 +1,85 @@
+<style>
+  .exam-q { position: relative; }
+  .omr-option {
+    display: flex; align-items: center; gap: .75rem;
+    border: 1.5px solid #DCDCEE; border-radius: .75rem;
+    padding: .75rem .9rem; cursor: pointer;
+    background: #fff; transition: border-color .15s ease, background-color .15s ease;
+  }
+  .omr-option:hover { background: #F7F7FC; }
+  .omr-bubble {
+    flex-shrink: 0; height: 1.5rem; width: 1.5rem; border-radius: 9999px;
+    border: 2px solid rgba(49,46,129,.35);
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .omr-option:has(input:checked) { border-color: #312E81; background: #EEF2FF; }
+  .omr-option:has(input:checked) .omr-bubble { background: #312E81; border-color: #312E81; }
+  .omr-option:has(input:checked) .omr-bubble::after {
+    content: ""; height: .55rem; width: .55rem; border-radius: 9999px; background: #fff;
+  }
+  .exam-q.is-locked .omr-option { cursor: default; }
+  .exam-q.is-locked .omr-option:not(:has(input:checked)) { opacity: .45; pointer-events: none; }
+  .exam-q.is-locked .omr-option:has(input:checked) { border-color: #4F46E5; background: #E0E7FF; }
+  .exam-q.is-locked .omr-option:has(input:checked) .omr-bubble { background: #4F46E5; border-color: #4F46E5; }
+  .lock-badge {
+    display: none; align-items: center; gap: .3rem;
+    font-size: .7rem; font-family: 'JetBrains Mono', monospace;
+    color: #4F46E5; background: #E0E7FF; border: 1px solid #A5B4FC;
+    padding: .15rem .5rem; border-radius: 9999px;
+  }
+  .exam-q.is-locked .lock-badge { display: inline-flex; }
+  .exam-q.is-locked .lock-badge::before { content: "\f023"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+
+  .omr-option.correct { border-color: #1F7A4D; background: #EAF6EF; }
+  .omr-option.correct .omr-bubble { background: #1F7A4D; border-color: #1F7A4D; }
+  .omr-option.wrong { border-color: #B4432F; background: #FBEDEA; }
+  .omr-option.wrong .omr-bubble { background: #B4432F; border-color: #B4432F; }
+
+  .explanation-box {
+    display: none;
+    margin-top: .9rem;
+    padding: .75rem .9rem;
+    border-radius: .6rem;
+    border: 1px solid #A5B4FC;
+    background: #E0E7FF;
+    font-size: .85rem;
+    color: #312E81;
+    line-height: 1.6;
+  }
+  .explanation-box .label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #4F46E5;
+    margin-bottom: .25rem;
+  }
+  .explanation-box.show { display: block; }
+</style>
+<script>
+  // Locks a question's radio group the moment an option is selected — applies to
+  // both timed exam mode and practice mode. Once .is-locked is set, only the
+  // already-checked option stays clickable; every other option in that question
+  // is visually dimmed and made unclickable.
+  function initAnswerLocking(root) {
+    (root || document).querySelectorAll('.exam-q').forEach(function (q) {
+      q.addEventListener('change', function (e) {
+        if (e.target && e.target.type === 'radio') {
+          q.classList.add('is-locked');
+        }
+      });
+      // Belt-and-braces: block any click on a non-selected option once locked,
+      // in case a browser fires click before change in an unexpected order.
+      q.addEventListener('click', function (e) {
+        if (q.classList.contains('is-locked')) {
+          const input = e.target.closest('.omr-option') && e.target.closest('.omr-option').querySelector('input');
+          if (input && !input.checked) {
+            e.preventDefault();
+          }
+        }
+      }, true);
+    });
+  }
+</script>

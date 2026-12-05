@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title><%= statusCode %> — ExamPointBD</title>
+  <%- include('partials/head') %>
+</head>
+<body class="bg-paper min-h-screen flex items-center justify-center px-4">
+  <div class="text-center bg-white border border-line rounded-2xl shadow-md p-10 max-w-md">
+    <p class="font-mono text-5xl font-semibold text-ink/20 mb-3"><%= statusCode %></p>
+    <i class="fas fa-triangle-exclamation text-2xl text-gold mb-3"></i>
+    <p class="text-ink font-medium mb-1"><%= title %></p>
+    <p class="text-sm text-ink/50 mb-6"><%= message %></p>
+    <a href="/" class="inline-block px-6 py-2.5 bg-ink text-white text-sm font-semibold rounded-lg shadow-md hover:bg-ink-2 transition">
+      হোমে ফিরে যান
+    </a>
+  </div>
+</body>
+</html>

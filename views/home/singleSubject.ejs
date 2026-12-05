@@ -1,0 +1,51 @@
+<div class="flex flex-col items-center py-6 px-4 bg-paper min-h-[70vh]">
+
+  <div class="w-full max-w-4xl rounded-xl overflow-hidden shadow-sm border border-line">
+    <div class="w-full bg-ink text-white text-center py-4">
+      <p class="text-xs font-mono uppercase tracking-widest text-gold-light mb-1">Subject</p>
+      <h3 class="text-lg sm:text-xl font-bn-serif font-semibold font-bengali">
+        <%= exams[0].subjectName %>
+      </h3>
+    </div>
+
+    <div class="bg-white p-2 sm:p-4 overflow-x-auto">
+      <table class="min-w-full table-auto divide-y divide-line text-sm">
+        <thead>
+          <tr>
+            <th class="px-3 sm:px-4 py-3 text-left text-ink/60 font-medium font-bengali">বিষয়</th>
+            <th class="px-3 sm:px-4 py-3 text-left text-ink/60 font-medium font-bengali">প্রশ্নের সংখ্যা</th>
+            <th class="px-3 sm:px-4 py-3 text-left text-ink/60 font-medium font-bengali">পরীক্ষা মোড</th>
+            <th class="px-3 sm:px-4 py-3 text-left text-ink/60 font-medium font-bengali">প্র্যাকটিস মোড</th>
+            <th class="px-3 sm:px-4 py-3 text-left text-ink/60 font-medium font-bengali">উত্তর দেখুন</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          <% exams.forEach(exam => { %>
+            <tr class="hover:bg-paper transition">
+              <td class="px-3 sm:px-4 py-3 text-ink font-medium break-words"><%= exam.examName %></td>
+              <td class="px-3 sm:px-4 py-3 text-ink/60 font-mono"><%= exam.numberOfQuestions %></td>
+              <td class="px-3 sm:px-4 py-3">
+                <a href="/exam-setup/<%= exam._id %>/exam"
+                   class="inline-block text-xs sm:text-sm bg-ink text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-md font-medium hover:bg-ink-2 transition font-bengali">
+                  পরীক্ষা শুরু করুন
+                </a>
+              </td>
+              <td class="px-3 sm:px-4 py-3">
+                <a href="/exam-setup/<%= exam._id %>/practice"
+                   class="inline-block text-xs sm:text-sm bg-leaf text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-md font-medium hover:opacity-90 transition font-bengali">
+                  প্র্যাকটিস শুরু করুন
+                </a>
+              </td>
+              <td class="px-3 sm:px-4 py-3">
+                <a href="/question-answers/<%= exam._id %>"
+                   class="inline-block text-xs sm:text-sm bg-gold text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-md font-medium hover:opacity-90 transition font-bengali">
+                  উত্তর দেখুন
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

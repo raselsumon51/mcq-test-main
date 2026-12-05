@@ -1,0 +1,40 @@
+<div class="max-w-3xl mx-auto px-4 py-10">
+  <div class="text-center mb-6">
+    <p class="text-xs font-mono uppercase tracking-widest text-gold mb-1">Result</p>
+    <h1 class="text-2xl font-display font-semibold text-ink">Exam Result</h1>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-line p-6 sm:p-8">
+    <div class="flex flex-col items-center justify-center mb-6 py-6 rounded-xl bg-paper border border-line">
+      <p class="text-xs uppercase tracking-widest text-ink/50 font-mono mb-1">Obtained Marks</p>
+      <p class="font-mono text-4xl font-semibold text-ink">
+        <%= obtainedMarks %><span class="text-lg text-ink/40"> / <%= maxMarks %></span>
+      </p>
+    </div>
+
+    <dl class="divide-y divide-line text-sm">
+      <div class="flex justify-between py-3">
+        <dt class="text-ink/50">Student Email</dt>
+        <dd class="text-ink font-medium font-mono"><%= result.userDetails[0].email %></dd>
+      </div>
+      <div class="flex justify-between py-3">
+        <dt class="text-ink/50">Subject</dt>
+        <dd class="text-ink font-medium"><%= result.examDetails[0].subjectName %></dd>
+      </div>
+      <div class="flex justify-between py-3">
+        <dt class="text-ink/50">Exam Name</dt>
+        <dd class="text-ink font-medium"><%= result.examDetails[0].examName %></dd>
+      </div>
+      <div class="flex justify-between py-3">
+        <dt class="text-ink/50">Number of Questions</dt>
+        <dd class="text-ink font-medium font-mono"><%= result.examDetails[0].numberOfQuestions %></dd>
+      </div>
+      <div class="flex justify-between py-3">
+        <dt class="text-ink/50">Percentage of Correctness</dt>
+        <dd class="text-ink font-semibold font-mono">
+          <%= maxMarks > 0 ? ((obtainedMarks / maxMarks) * 100).toFixed(0) : 0 %>%
+        </dd>
+      </div>
+    </dl>
+  </div>
+</div>

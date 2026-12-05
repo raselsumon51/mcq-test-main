@@ -1,0 +1,42 @@
+<div class="flex flex-col items-center justify-center bg-paper py-16 px-4">
+
+  <div class="text-center mb-10">
+    <p class="text-xs font-mono uppercase tracking-widest text-gold mb-1">Dashboard</p>
+    <h1 class="text-2xl font-bn-serif font-semibold text-ink">আপনি কী করতে চান?</h1>
+  </div>
+
+  <main class="w-full">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 px-4 max-w-lg mx-auto">
+
+      <% if (role === 'admin') { %>
+        <a href="/add-exam" class="flex flex-col items-center justify-center gap-2 h-36 bg-white border border-line text-ink text-center rounded-xl shadow-sm hover:border-gold hover:shadow-md transition transform hover:-translate-y-0.5 font-semibold">
+          <i class="fas fa-file-circle-plus text-2xl text-gold"></i>
+          Add Exams
+        </a>
+        <a href="/exams" class="flex flex-col items-center justify-center gap-2 h-36 bg-white border border-line text-ink text-center rounded-xl shadow-sm hover:border-gold hover:shadow-md transition transform hover:-translate-y-0.5 font-semibold">
+          <i class="fas fa-list-check text-2xl text-gold"></i>
+          Add Questions
+        </a>
+        <a href="/subject-wise-marks" class="flex flex-col items-center justify-center gap-2 h-36 bg-white border border-line text-ink text-center rounded-xl shadow-sm hover:border-gold hover:shadow-md transition transform hover:-translate-y-0.5 font-semibold">
+          <i class="fas fa-chart-simple text-2xl text-gold"></i>
+          Obtained Marks
+        </a>
+        <a href="/start-an-exam" class="flex flex-col items-center justify-center gap-2 h-36 bg-ink text-white text-center rounded-xl shadow-md hover:bg-ink-2 transition transform hover:-translate-y-0.5 font-semibold">
+          <i class="fas fa-play text-2xl text-gold-light"></i>
+          Start Exam
+        </a>
+      <% } else { %>
+        <a href="/start-an-exam" class="flex flex-col items-center justify-center gap-2 h-36 bg-ink text-white text-center rounded-xl shadow-md hover:bg-ink-2 transition transform hover:-translate-y-0.5 font-semibold">
+          <i class="fas fa-play text-2xl text-gold-light"></i>
+          Start Exam
+        </a>
+        <a href="/subject-wise-marks" class="flex flex-col items-center justify-center gap-2 h-36 bg-white border border-line text-ink text-center rounded-xl shadow-sm hover:border-gold hover:shadow-md transition transform hover:-translate-y-0.5 font-semibold">
+          <i class="fas fa-chart-simple text-2xl text-gold"></i>
+          Obtained Marks
+        </a>
+      <% } %>
+
+    </div>
+  </main>
+
+</div>

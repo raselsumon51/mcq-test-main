@@ -1,0 +1,94 @@
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-ink text-white">
+  <div class="absolute inset-0 opacity-[0.06] pointer-events-none" style="background-image:radial-gradient(circle,#fff 1.5px,transparent 1.5px);background-size:22px 22px;"></div>
+  <div class="relative max-w-4xl mx-auto text-center px-4 py-20 sm:py-28">
+    <p class="text-xs font-mono uppercase tracking-[0.25em] text-gold-light mb-4">Online MCQ Practice</p>
+    <h1 class="text-3xl sm:text-5xl font-bn-serif font-bold mb-5 leading-snug">
+      অনলাইনে চাকরির পরীক্ষা দিন ও প্রস্তুতি নিন সহজেই।
+    </h1>
+    <p class="text-base sm:text-lg text-white/70 mb-8 max-w-2xl mx-auto font-bengali">
+      পরীক্ষার মাধ্যমে আপনার প্রস্তুতি কতটুকু যাচাই করতে পারবেন। নিজের দক্ষতা উন্নত করুন এবং নতুন চ্যালেঞ্জ গ্রহণ করুন।
+    </p>
+    <a href="/subjects" class="inline-block bg-gold text-ink px-7 py-3 rounded-full font-semibold hover:bg-gold-light transition shadow-md">
+      পরীক্ষা শুরু করুন
+    </a>
+  </div>
+</section>
+
+<!-- Subjects Section -->
+<section id="subjects" class="bg-paper p-8 sm:p-14 border-t border-line">
+  <div class="text-center max-w-6xl mx-auto">
+    <p class="text-xs font-mono uppercase tracking-widest text-gold mb-2">Subjects</p>
+    <h2 class="text-3xl sm:text-4xl font-bn-serif font-bold text-ink mb-4 font-bengali">বিষয়সমূহ</h2>
+
+    <p class="text-base text-ink/60 mb-2 font-bengali">
+      ফ্রি অনলাইন পরীক্ষা। নিজের প্রস্তুতি যাচাই করুন। প্রতিদিন নতুন চ্যালেঞ্জ গ্রহণ করুন এবং দক্ষতা বাড়ান।
+    </p>
+    <p class="text-base text-ink/60 mb-10 font-bengali">
+      পরীক্ষার জন্য বা প্রস্তুতি নেয়ার জন্য বিষয় নির্বাচন করুন।
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+      <% subjects.forEach(subject => { %>
+        <a href="/subject/<%= subject %>"
+           class="flex flex-col items-center justify-center bg-white border border-line shadow-sm rounded-xl p-7 text-center font-semibold text-ink
+                  hover:border-gold hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+          <i class="fas fa-book-open text-3xl text-gold mb-3"></i>
+          <%= subject.charAt(0).toUpperCase() + subject.slice(1) %>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-white py-16 border-t border-line">
+  <div class="max-w-3xl mx-auto px-4">
+    <p class="text-xs font-mono uppercase tracking-widest text-gold mb-2 text-center">FAQ</p>
+    <h2 class="text-2xl sm:text-3xl font-bn-serif font-bold text-center text-ink mb-8">
+      Frequently Asked Questions
+    </h2>
+
+    <div class="space-y-3">
+      <details class="group bg-paper border border-line rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer text-ink list-none flex justify-between items-center">
+          What is ExamPointBD?
+          <i class="fas fa-chevron-down text-xs text-ink/40 group-open:rotate-180 transition-transform"></i>
+        </summary>
+        <p class="mt-3 text-sm text-ink/60">
+          ExamPointBD is an online platform that lets you take and practice multiple-choice exams to prepare for job tests.
+        </p>
+      </details>
+
+      <details class="group bg-paper border border-line rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer text-ink list-none flex justify-between items-center">
+          How many tests can be created?
+          <i class="fas fa-chevron-down text-xs text-ink/40 group-open:rotate-180 transition-transform"></i>
+        </summary>
+        <p class="mt-3 text-sm text-ink/60">
+          Admins can create an unlimited number of exams across any subject.
+        </p>
+      </details>
+
+      <details class="group bg-paper border border-line rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer text-ink list-none flex justify-between items-center">
+          How many students can take the test at a time?
+          <i class="fas fa-chevron-down text-xs text-ink/40 group-open:rotate-180 transition-transform"></i>
+        </summary>
+        <p class="mt-3 text-sm text-ink/60">
+          The system supports many students taking the same exam simultaneously.
+        </p>
+      </details>
+
+      <details class="group bg-paper border border-line rounded-xl p-5">
+        <summary class="font-semibold cursor-pointer text-ink list-none flex justify-between items-center">
+          Does negative marking apply?
+          <i class="fas fa-chevron-down text-xs text-ink/40 group-open:rotate-180 transition-transform"></i>
+        </summary>
+        <p class="mt-3 text-sm text-ink/60">
+          Yes — each exam can be configured with its own marks-per-question and negative-marking value, which is applied automatically when your result is calculated.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>

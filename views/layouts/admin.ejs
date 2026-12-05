@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamPointBD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { DEFAULT: '#312E81', 2: '#3730A3', 50: '#EEF2FF' },
+            gold: { DEFAULT: '#4F46E5', light: '#A5B4FC' },
+            paper: { DEFAULT: '#F7F7FC', 2: '#EEEEF7' },
+            line: '#DCDCEE',
+            brick: '#B4432F',
+            leaf: '#1F7A4D',
+          },
+          fontFamily: {
+            display: ['"Noto Sans Bengali"', 'sans-serif'],
+            'bn-serif': ['"Noto Sans Bengali"', 'sans-serif'],
+            bn: ['"Noto Sans Bengali"', 'sans-serif'],
+            sans: ['"Noto Sans Bengali"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+<style>
+  body { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
+  .font-bengali { font-family: 'Noto Sans Bengali', sans-serif; }
+
+  .custom-header {
+    background: linear-gradient(115deg, #312E81 0%, #3730A3 55%, #312E81 100%);
+    color: #F7F7FC;
+  }
+  .custom-header nav a {
+    position: relative;
+    color: #E0E0F5;
+    text-decoration: none;
+    padding-bottom: 4px;
+    transition: color .2s ease;
+  }
+  .custom-header nav a:hover { color: #fff; }
+  .custom-header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 2px; width: 0;
+    background-color: #4F46E5;
+    transition: width .25s ease;
+  }
+  .custom-header nav a:hover::after { width: 100%; }
+  #mobile-menu a:hover { background-color: #3730A3; color: #fff; }
+</style>
+</head>
+
+<body class="bg-paper min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="custom-header shadow-md sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-4 py-3.5 flex justify-between items-center">
+
+    <a href="/" class="flex items-center gap-2 text-xl font-display font-semibold tracking-wide text-white">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-gold text-gold text-sm font-mono">EP</span>
+      ExamPointBD
+    </a>
+
+    <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+      <a href="/" class="py-2">হোম</a>
+      <a href="/subjects" class="py-2">বিষয়সমূহ</a>
+      <a href="/leader-board" class="py-2">র‍্যাঙ্কিং</a>
+
+      <% if(role == "admin"){ %>
+      <a href="/dashboard" class="py-2">পরীক্ষা পরিচালনা</a>
+      <% } %>
+      <% if(role == "user"){ %>
+      <a href="/subject-wise-marks" class="py-2">স্কোর বোর্ড</a>
+      <% } %>
+
+      <% if(userId == null){ %>
+      <a href="/login" class="py-2">লগইন</a>
+      <a href="/signup" class="rounded-full border border-gold/70 px-4 py-1.5 text-gold-light hover:bg-gold hover:text-ink hover:border-gold transition">নিবন্ধন</a>
+      <% } else { %>
+      <span class="px-3 py-2 text-white/80 font-mono text-xs">হ্যালো, <%= email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1) %></span>
+      <a href="/logout" class="py-2">লগআউট</a>
+      <% } %>
+    </nav>
+
+    <button id="mobile-menu-button" class="md:hidden focus:outline-none text-white">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 bg-ink-2 text-white">
+    <a href="/" class="block px-3 py-2 rounded transition">হোম</a>
+    <a href="/subjects" class="block px-3 py-2 rounded transition">বিষয়সমূহ</a>
+    <a href="/leader-board" class="block px-3 py-2 rounded transition">র‍্যাঙ্কিং</a>
+    <% if(role == "admin"){ %><a href="/dashboard" class="block px-3 py-2 rounded transition">পরীক্ষা পরিচালনা</a><% } %>
+    <% if(role == "user"){ %><a href="/subject-wise-marks" class="block px-3 py-2 rounded transition">স্কোর বোর্ড</a><% } %>
+    <% if(userId == null){ %>
+    <a href="/login" class="block px-3 py-2 rounded transition">লগইন</a>
+    <a href="/signup" class="block px-3 py-2 rounded transition">নিবন্ধন</a>
+    <% } else { %>
+    <a href="/logout" class="block px-3 py-2 rounded transition">লগআউট</a>
+    <% } %>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-grow w-full mx-auto">
+  <%- body %>
+</main>
+
+<!-- Footer -->
+<footer class="bg-ink text-paper-2/80">
+  <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-3">
+    <p class="text-sm font-mono">&copy; <%= new Date().getFullYear() %> ExamPointBD. All rights reserved.</p>
+    <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+      <a href="#" class="hover:text-gold-light transition text-sm">Privacy</a>
+      <a href="#" class="hover:text-gold-light transition text-sm">Terms</a>
+      <a href="#" class="hover:text-gold-light transition text-sm">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+
+<script>
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+</script>

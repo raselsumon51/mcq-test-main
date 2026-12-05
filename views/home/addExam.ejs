@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <title>Create Exam — ExamPointBD</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="h-full">
+
+  <div class="flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-lg">
+      <div class="bg-white rounded-2xl shadow-md border border-line overflow-hidden">
+
+        <div class="bg-ink text-white text-center p-5">
+          <p class="text-xs font-mono uppercase tracking-widest text-gold-light mb-1">New Exam</p>
+          <h3 class="text-xl font-display font-semibold">Create Exam</h3>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <% if (typeof error !== 'undefined' && error) { %>
+            <div class="mb-4 flex items-start gap-2 rounded-lg border border-brick/30 bg-brick/10 px-4 py-3 text-sm text-brick">
+              <i class="fas fa-circle-exclamation mt-0.5"></i> <%= error %>
+            </div>
+          <% } %>
+          <% const v = typeof values !== 'undefined' && values ? values : {}; %>
+
+          <form action="/add-exam" method="post" class="space-y-4">
+
+            <div>
+              <label for="subjectName" class="block text-sm font-medium text-ink/70">Subject</label>
+              <input type="text" id="subjectName" name="subjectName" required placeholder="e.g. Mathematics"
+                value="<%= v.subjectName || '' %>"
+                class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm">
+            </div>
+
+            <div>
+              <label for="examName" class="block text-sm font-medium text-ink/70">Topics Name</label>
+              <input type="text" id="examName" name="examName" required placeholder="Enter exam name"
+                value="<%= v.examName || '' %>"
+                class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm">
+            </div>
+
+            <div>
+              <label for="numberOfQuestions" class="block text-sm font-medium text-ink/70">Number of MCQ Questions</label>
+              <input type="number" id="numberOfQuestions" name="numberOfQuestions" min="1" step="1" required placeholder="Enter number of questions"
+                value="<%= v.numberOfQuestions || '' %>"
+                class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm font-mono">
+            </div>
+
+            <div>
+              <label for="examDuration" class="block text-sm font-medium text-ink/70">Exam Duration (in minutes)</label>
+              <input type="number" id="examDuration" name="examDuration" min="1" step="1" required placeholder="Enter exam duration"
+                value="<%= v.examDuration || '' %>"
+                class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm font-mono">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="marksPerQuestion" class="block text-sm font-medium text-ink/70">Marks / Question</label>
+                <input type="number" id="marksPerQuestion" name="marksPerQuestion" min="0" step="any" required placeholder="e.g. 1 or 0.5"
+                  value="<%= v.marksPerQuestion || '' %>"
+                  class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm font-mono">
+              </div>
+              <div>
+                <label for="negativeMarks" class="block text-sm font-medium text-ink/70">Negative / Wrong</label>
+                <input type="number" id="negativeMarks" name="negativeMarks" step="any" required placeholder="e.g. -0.25"
+                  value="<%= v.negativeMarks || '' %>"
+                  class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm font-mono">
+              </div>
+            </div>
+            <p class="text-xs text-ink/40 -mt-1">Any decimal value is accepted (e.g. 0.5, -0.25). Enter a negative number to deduct marks per wrong answer, or 0 for no negative marking.</p>
+
+            <button type="submit" class="w-full py-3 bg-ink text-white text-sm font-semibold rounded-lg shadow-md hover:bg-ink-2 transition">
+              Create Exam
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

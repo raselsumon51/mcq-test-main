@@ -1,0 +1,34 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { DEFAULT: '#312E81', 2: '#3730A3', 50: '#EEF2FF' },
+          gold: { DEFAULT: '#4F46E5', light: '#A5B4FC' },
+          paper: { DEFAULT: '#F7F7FC', 2: '#EEEEF7' },
+          line: '#DCDCEE',
+          brick: '#B4432F',
+          leaf: '#1F7A4D',
+        },
+        fontFamily: {
+          display: ['"Noto Sans Bengali"', 'sans-serif'],
+          'bn-serif': ['"Noto Sans Bengali"', 'sans-serif'],
+          bn: ['"Noto Sans Bengali"', 'sans-serif'],
+          sans: ['"Noto Sans Bengali"', 'Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; background-color: #F7F7FC; }
+  .font-bengali { font-family: 'Noto Sans Bengali', sans-serif; }
+</style>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Available Exams — ExamPointBD</title>
+  <%- include('../partials/head') %>
+  <%- include('../partials/omr-style') %>
+</head>
+<body class="bg-paper">
+
+  <div class="max-w-3xl mx-auto mt-10 px-4 pb-10">
+    <div class="text-center mb-6">
+      <p class="text-xs font-mono uppercase tracking-widest text-gold mb-1">Scoreboard</p>
+      <h1 class="text-2xl font-display font-semibold text-ink">Available Exams</h1>
+    </div>
+
+    <div class="space-y-4">
+      <% examRows.forEach(row => { %>
+        <% const exam = row.exam; const result = row.result; const breakdown = row.breakdown; %>
+        <div class="bg-white rounded-xl shadow-sm border border-line overflow-hidden">
+
+          <div class="flex flex-wrap items-center justify-between gap-3 p-5">
+            <div>
+              <p class="text-xs font-mono text-ink/40 mb-0.5"><%= exam.subjectName %></p>
+              <h3 class="font-bn-serif text-ink font-semibold"><%= exam.examName %></h3>
+            </div>
+
+            <% if (result) { %>
+              <div class="flex items-center gap-4">
+                <div class="text-right">
+                  <p class="text-xs text-ink/40 font-mono">Obtained Marks</p>
+                  <p class="font-mono text-lg font-semibold text-ink">
+                    <%= result.obtainedMarks %><span class="text-sm text-ink/40"> / <%= result.maxMarks %></span>
+                  </p>
+                </div>
+                <% if (breakdown.length > 0) { %>
+                  <button type="button" onclick="document.getElementById('breakdown-<%= exam._id %>').classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-180');"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 border border-line text-ink text-xs font-medium rounded-lg hover:bg-paper transition">
+                    উত্তরসমূহ দেখুন <i class="fas fa-chevron-down text-[10px] transition-transform"></i>
+                  </button>
+                <% } %>
+              </div>
+            <% } else { %>
+              <span class="text-xs text-ink/40 font-mono">এখনো পরীক্ষা দেওয়া হয়নি</span>
+            <% } %>
+          </div>
+
+          <% if (result && breakdown.length > 0) { %>
+            <div id="breakdown-<%= exam._id %>" class="hidden border-t border-line bg-paper p-4 sm:p-5 space-y-3">
+              <% breakdown.forEach((q, index) => { %>
+                <div class="bg-white rounded-lg border border-line p-4">
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <h4 class="leading-relaxed text-sm">
+                      <span class="font-mono text-gold font-semibold mr-1"><%= (index + 1).toLocaleString('bn-BD') %>.</span>
+                      <span class="font-bn-serif text-ink"><%= q.text %></span>
+                    </h4>
+                    <% if (q.isSkipped) { %>
+                      <span class="shrink-0 text-xs font-mono text-gold bg-gold/10 border border-gold/30 px-2 py-1 rounded-full">উত্তর দেননি</span>
+                    <% } else if (q.isCorrect) { %>
+                      <span class="shrink-0 text-xs font-mono text-leaf bg-leaf/10 border border-leaf/30 px-2 py-1 rounded-full">সঠিক</span>
+                    <% } else { %>
+                      <span class="shrink-0 text-xs font-mono text-brick bg-brick/10 border border-brick/30 px-2 py-1 rounded-full">ভুল</span>
+                    <% } %>
+                  </div>
+
+                  <div class="space-y-2">
+                    <% const optionLabels = ['ক', 'খ', 'গ', 'ঘ']; %>
+                    <% let optionIndex = 0; %>
+                    <% for (const [key, value] of Object.entries(q.options)) { %>
+                      <% const isCorrectOpt = q.correctKey === key; %>
+                      <% const isSelectedWrongOpt = q.selectedKey === key && q.selectedKey !== q.correctKey; %>
+                      <div class="omr-option !p-2.5 !cursor-default <%= isCorrectOpt ? 'correct' : (isSelectedWrongOpt ? 'wrong' : '') %>">
+                        <span class="omr-bubble"></span>
+                        <span class="font-mono text-xs text-ink/40 w-4"><%= optionLabels[optionIndex] %></span>
+                        <span class="text-ink text-sm flex-1"><%= value %></span>
+                        <% if (isCorrectOpt) { %>
+                          <span class="ml-auto text-xs font-mono text-leaf">সঠিক উত্তর</span>
+                        <% } else if (q.selectedKey === key) { %>
+                          <span class="ml-auto text-xs font-mono text-brick">আপনার উত্তর</span>
+                        <% } %>
+                      </div>
+                      <% optionIndex++; %>
+                    <% } %>
+                  </div>
+
+                  <% if (q.explanation && q.explanation.trim()) { %>
+                    <div class="explanation-box show">
+                      <span class="label"><i class="fas fa-lightbulb mr-1"></i>ব্যাখ্যা</span>
+                      <%= q.explanation %>
+                    </div>
+                  <% } %>
+                </div>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+      <% }) %>
+
+      <% if (examRows.length === 0) { %>
+        <div class="text-center py-16 bg-white rounded-xl border border-line">
+          <i class="fas fa-circle-info text-2xl text-gold mb-3"></i>
+          <p class="text-ink/50">এখনো কোনো পরীক্ষা তৈরি হয়নি।</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+</body>
+</html>

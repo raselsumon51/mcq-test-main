@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <title>পরীক্ষা চলছে — ExamPointBD</title>
+  <%- include('../partials/head') %>
+  <%- include('../partials/omr-style') %>
+  <style>
+    /* ===== MCQ Practice look: Noto Sans Bengali + indigo/white, page-scoped ===== */
+    body { font-family: 'Noto Sans Bengali', sans-serif !important; }
+    .font-bn-serif, .font-bn { font-family: 'Noto Sans Bengali', sans-serif !important; }
+
+    .bg-paper { background-color: #F7F7FC !important; }
+    .bg-white { background-color: #ffffff !important; }
+    .border-line { border-color: #e2e8f0 !important; }
+
+    .bg-ink { background-color: #4f46e5 !important; }
+    .bg-ink-2, .hover\:bg-ink-2:hover { background-color: #4338ca !important; }
+    .text-ink { color: #1e293b !important; }
+    .text-ink\/40 { color: rgba(30,41,59,.4) !important; }
+    .text-ink\/50 { color: rgba(30,41,59,.5) !important; }
+    .text-paper-2\/70 { color: rgba(255,255,255,.7) !important; }
+
+    .text-gold { color: #4f46e5 !important; }
+    .text-gold-light { color: #a5b4fc !important; }
+    .border-gold, .focus\:ring-gold:focus { border-color: #4f46e5 !important; }
+
+    #timerContainer {
+      position: sticky; top: 0; z-index: 50;
+      background: #4f46e5; color: #eef2ff;
+      padding: .75rem 0; text-align: center;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: .05em;
+      border-bottom: 2px solid #4338ca;
+    }
+    #timer { color: #eef2ff; font-weight: 600; font-size: 1.1rem; }
+
+    /* omr-style.ejs overrides (this rewrites the shared partial's colors for this page only) */
+    .omr-option { border-color: #e2e8f0 !important; }
+    .omr-option:hover { background: #eef2ff !important; }
+    .omr-bubble { border-color: rgba(79,70,229,.35) !important; }
+    .omr-option:has(input:checked) { border-color: #4f46e5 !important; background: #eef2ff !important; }
+    .omr-option:has(input:checked) .omr-bubble { background: #4f46e5 !important; border-color: #4f46e5 !important; }
+    .exam-q.is-locked .omr-option:has(input:checked) { border-color: #4f46e5 !important; background: #eef2ff !important; }
+    .exam-q.is-locked .omr-option:has(input:checked) .omr-bubble { background: #4f46e5 !important; border-color: #4f46e5 !important; }
+    .lock-badge {
+      font-family: 'Noto Sans Bengali', sans-serif !important;
+      color: #4f46e5 !important; background: #eef2ff !important; border-color: #c7d2fe !important;
+    }
+  </style>
+</head>
+<body class="bg-paper">
+
+  <% data.forEach(exam => { %>
+    <div id="timerContainer">
+      <span class="text-xs uppercase tracking-widest text-paper-2/70">সময় বাকি</span>
+      <span id="timer"><%= exam.examDuration.toString().padStart(2, '0') %>:00</span>
+    </div>
+
+    <div class="bg-ink text-white text-center py-4">
+      <p class="text-xs font-mono uppercase tracking-widest text-gold-light mb-1">Exam Mode</p>
+      <h1 class="text-lg sm:text-xl font-bn-serif font-semibold">বিষয়: <%= exam.subjectName %></h1>
+    </div>
+
+    <div class="flex justify-center px-4">
+      <div class="w-full max-w-3xl mx-auto">
+        <div class="mb-6 mt-6 rounded-xl bg-white border border-line p-5 sm:p-6 flex flex-wrap gap-x-8 gap-y-2 shadow-sm">
+          <p class="text-sm"><span class="text-ink/50">টপিক:</span> <span class="font-semibold text-ink"><%= exam.examName %></span></p>
+          <p class="text-sm"><span class="text-ink/50">মোট প্রশ্ন:</span> <span class="font-mono font-semibold text-ink"><%= exam.numberOfQuestions %></span></p>
+          <p class="text-xs text-ink/50 w-full">একবার উত্তর নির্বাচন করলে সেটি লক হয়ে যাবে — পরিবর্তন করা যাবে না।</p>
+        </div>
+
+        <form id="examForm" action="/submit-answers" method="POST">
+          <input type="hidden" name="examId" value="<%= examId %>">
+          <% const includedNumbers = []; exam.questions.forEach(qs => qs.questions.forEach(q => includedNumbers.push(q.number))); %>
+          <input type="hidden" name="includedQuestions" value="<%= includedNumbers.join(',') %>">
+
+          <% exam.questions.forEach((questionSet, setIndex) => { %>
+            <% questionSet.questions.forEach((question, index) => { %>
+              <% const qId = question.number - 1; %>
+              <div class="exam-q bg-white rounded-xl p-5 sm:p-6 mb-5 shadow-sm border border-line">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <h3 class="leading-relaxed">
+                    <span class="font-mono text-gold font-semibold mr-1"><%= (index + 1).toLocaleString('bn-BD') %>.</span>
+                    <span class="font-bn-serif text-[1.05rem] text-ink"><%= question.text %></span>
+                  </h3>
+                  <span class="lock-badge shrink-0">লক করা হয়েছে</span>
+                </div>
+
+                <div class="space-y-2.5">
+                  <% let optionLabels = ['ক', 'খ', 'গ', 'ঘ']; %>
+                  <% let optionIndex = 0; %>
+                  <% for (const [key, value] of Object.entries(question.options)) { %>
+                    <label class="omr-option" for="option_<%= setIndex %>_<%= qId %>_<%= key %>">
+                      <input
+                        type="radio"
+                        name="question_<%= setIndex %>_<%= qId %>"
+                        id="option_<%= setIndex %>_<%= qId %>_<%= key %>"
+                        value="<%= key %>"
+                        class="sr-only"
+                      />
+                      <span class="omr-bubble"></span>
+                      <span class="font-mono text-xs text-ink/40 w-4"><%= optionLabels[optionIndex] %></span>
+                      <span class="text-ink"><%= value %></span>
+                    </label>
+                    <% optionIndex++; %>
+                  <% } %>
+                </div>
+              </div>
+            <% }) %>
+          <% }) %>
+
+          <div class="flex justify-center my-10">
+            <button
+              type="submit"
+              class="px-10 py-3.5 bg-ink text-white font-semibold rounded-xl shadow-md hover:bg-ink-2 focus:outline-none focus:ring-2 focus:ring-gold transition"
+            >
+              পরীক্ষাটি শেষ করুন
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+
+  <script>
+    initAnswerLocking(document);
+
+    let timeLeft = parseInt(<%= data[0].examDuration || 0 %>) * 60;
+    const timerEl = document.getElementById('timer');
+    const examForm = document.getElementById('examForm');
+
+    const countdown = setInterval(() => {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerEl.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        alert('সময় শেষ! পরীক্ষাটি স্বয়ংক্রিয়ভাবে জমা দেওয়া হচ্ছে।');
+        examForm.submit();
+      }
+      timeLeft--;
+    }, 1000);
+  </script>
+</body>
+</html>

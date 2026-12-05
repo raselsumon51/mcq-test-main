@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <title>প্র্যাকটিস — ExamPointBD</title>
+  <%- include('../partials/head') %>
+  <%- include('../partials/omr-style') %>
+  <style>
+    /* ===== MCQ Practice look: Noto Sans Bengali + indigo/white, page-scoped ===== */
+    body { font-family: 'Noto Sans Bengali', sans-serif !important; }
+    .font-bn-serif, .font-bn { font-family: 'Noto Sans Bengali', sans-serif !important; }
+
+    .bg-paper { background-color: #F7F7FC !important; }
+    .bg-white { background-color: #ffffff !important; }
+    .border-line { border-color: #e2e8f0 !important; }
+
+    .bg-ink { background-color: #4f46e5 !important; }
+    .bg-ink-2, .hover\:bg-ink-2:hover { background-color: #4338ca !important; }
+    .text-ink { color: #1e293b !important; }
+    .text-ink\/40 { color: rgba(30,41,59,.4) !important; }
+    .text-ink\/50 { color: rgba(30,41,59,.5) !important; }
+    .text-ink\/70 { color: rgba(30,41,59,.7) !important; }
+
+    .text-gold { color: #4f46e5 !important; }
+    .text-gold-light { color: #a5b4fc !important; }
+    .border-gold, .focus\:ring-gold:focus { border-color: #4f46e5 !important; }
+    .bg-gold\/10 { background-color: rgba(79,70,229,.1) !important; }
+
+    .text-leaf { color: #16a34a !important; }
+    .bg-leaf\/10 { background-color: rgba(22,163,74,.1) !important; }
+    .text-brick { color: #dc2626 !important; }
+    .bg-brick\/10 { background-color: rgba(220,38,38,.1) !important; }
+
+    #scoreBar {
+      position: sticky; top: 0; z-index: 50;
+      background: #4f46e5; color: #eef2ff;
+      padding: .6rem 0; text-align: center;
+      border-bottom: 2px solid #4338ca;
+    }
+    #scoreBar .stat { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    #summaryOverlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(30,41,59,.6);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    #summaryOverlay.show { display: flex; }
+
+    /* omr-style.ejs overrides (this rewrites the shared partial's colors for this page only) */
+    .omr-option { border-color: #e2e8f0 !important; }
+    .omr-option:hover { background: #eef2ff !important; }
+    .omr-bubble { border-color: rgba(79,70,229,.35) !important; }
+    .omr-option:has(input:checked) { border-color: #4f46e5 !important; background: #eef2ff !important; }
+    .omr-option:has(input:checked) .omr-bubble { background: #4f46e5 !important; border-color: #4f46e5 !important; }
+    .exam-q.is-locked .omr-option:has(input:checked) { border-color: #4f46e5 !important; background: #eef2ff !important; }
+    .exam-q.is-locked .omr-option:has(input:checked) .omr-bubble { background: #4f46e5 !important; border-color: #4f46e5 !important; }
+    .lock-badge {
+      font-family: 'Noto Sans Bengali', sans-serif !important;
+      color: #4f46e5 !important; background: #eef2ff !important; border-color: #c7d2fe !important;
+    }
+    .omr-option.correct { border-color: #16a34a !important; background: #f0fdf4 !important; }
+    .omr-option.correct .omr-bubble { background: #16a34a !important; border-color: #16a34a !important; }
+    .omr-option.wrong { border-color: #dc2626 !important; background: #fef2f2 !important; }
+    .omr-option.wrong .omr-bubble { background: #dc2626 !important; border-color: #dc2626 !important; }
+    .explanation-box {
+      border-color: #c7d2fe !important; background: #eef2ff !important; color: #1e293b !important;
+    }
+    .explanation-box .label { color: #4f46e5 !important; }
+  </style>
+</head>
+<body class="bg-paper">
+
+  <div id="scoreBar">
+    <div class="max-w-3xl mx-auto px-4 flex items-center justify-center flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm">
+      <% if (data[0] && data[0].examDuration) { %>
+        <span>সময়: <span id="practiceTimer" class="stat text-gold-light"><%= data[0].examDuration.toString().padStart(2, '0') %>:00</span></span>
+      <% } %>
+      <span>সঠিক: <span id="liveCorrect" class="stat text-leaf">০</span></span>
+      <span>ভুল: <span id="liveWrong" class="stat text-brick">০</span></span>
+      <span>উত্তর দেওয়া হয়েছে: <span id="liveAnswered" class="stat text-gold-light">০</span> / <span id="liveTotal" class="stat">০</span></span>
+    </div>
+  </div>
+
+  <% data.forEach(exam => { %>
+    <div class="bg-ink text-white text-center py-4">
+      <p class="text-xs font-mono uppercase tracking-widest text-gold-light mb-1">Practice Mode</p>
+      <h1 class="text-lg sm:text-xl font-bn-serif font-semibold">বিষয়: <%= exam.subjectName %></h1>
+    </div>
+
+    <div class="flex justify-center px-4">
+      <div class="w-full max-w-3xl mx-auto">
+        <div class="mb-6 mt-6 rounded-xl bg-white border border-line p-5 sm:p-6 flex flex-wrap gap-x-8 gap-y-2 shadow-sm">
+          <p class="text-sm"><span class="text-ink/50">টপিক:</span> <span class="font-semibold text-ink"><%= exam.examName %></span></p>
+          <p class="text-sm"><span class="text-ink/50">মোট প্রশ্ন:</span> <span class="font-mono font-semibold text-ink"><%= exam.numberOfQuestions %></span></p>
+          <p class="text-xs text-ink/50 w-full">উত্তর নির্বাচন করলেই সঠিক/ভুল দেখানো হবে এবং প্রশ্নটি লক হয়ে যাবে।</p>
+        </div>
+
+        <form id="examForm">
+          <input type="hidden" name="examId" value="<%= examId %>">
+
+          <% exam.questions.forEach((questionSet, setIndex) => { %>
+            <% questionSet.questions.forEach((question, index) => { %>
+              <div class="exam-q question bg-white rounded-xl p-5 sm:p-6 mb-5 shadow-sm border border-line" data-correct="<%= question.correctAnswer %>" data-explanation="<%= question.explanation || '' %>">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <h3 class="leading-relaxed">
+                    <span class="font-mono text-gold font-semibold mr-1"><%= (index + 1).toLocaleString('bn-BD') %>.</span>
+                    <span class="font-bn-serif text-[1.05rem] text-ink"><%= question.text %></span>
+                  </h3>
+                  <span class="lock-badge shrink-0">লক করা হয়েছে</span>
+                </div>
+
+                <div class="space-y-2.5">
+                  <% let optionLabels = ['ক', 'খ', 'গ', 'ঘ']; %>
+                  <% let optionIndex = 0; %>
+                  <% for (const [key, value] of Object.entries(question.options)) { %>
+                    <label class="omr-option option-label" for="option_<%= setIndex %>_<%= index %>_<%= key %>">
+                      <input
+                        type="radio"
+                        name="question_<%= setIndex %>_<%= index %>"
+                        id="option_<%= setIndex %>_<%= index %>_<%= key %>"
+                        value="<%= key %>"
+                        class="sr-only"
+                      />
+                      <span class="omr-bubble"></span>
+                      <span class="font-mono text-xs text-ink/40 w-4"><%= optionLabels[optionIndex] %></span>
+                      <span class="text-ink"><%= value %></span>
+                    </label>
+                    <% optionIndex++; %>
+                  <% } %>
+                </div>
+
+                <div class="explanation-box">
+                  <span class="label"><i class="fas fa-lightbulb mr-1"></i>ব্যাখ্যা</span>
+                  <span class="explanation-text"></span>
+                </div>
+              </div>
+            <% }) %>
+          <% }) %>
+
+          <div class="flex justify-center my-10">
+            <button
+              type="submit"
+              class="px-10 py-3.5 bg-ink text-white font-semibold rounded-xl shadow-md hover:bg-ink-2 focus:outline-none focus:ring-2 focus:ring-gold transition"
+            >
+              প্র্যাকটিস শেষ করুন
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+
+  <!-- Final summary shown when the user finishes -->
+  <div id="summaryOverlay">
+    <div class="bg-white rounded-2xl shadow-md border border-line overflow-hidden w-full max-w-sm">
+      <div class="bg-ink text-white text-center p-5">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold text-gold-light mb-2">
+          <i class="fas fa-clipboard-check"></i>
+        </span>
+        <h2 class="text-lg font-bn-serif font-semibold">প্র্যাকটিস সম্পন্ন হয়েছে</h2>
+      </div>
+      <div class="p-6 text-center">
+        <p class="font-mono text-4xl font-semibold text-ink mb-1">
+          <span id="finalCorrect">০</span><span class="text-lg text-ink/40"> / <span id="finalTotal">০</span></span>
+        </p>
+        <p class="text-xs text-ink/50 mb-6">সঠিক উত্তর</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-6 text-center">
+          <div class="bg-leaf/10 rounded-lg p-3">
+            <p class="text-xs text-ink/50 font-mono">সঠিক</p>
+            <p id="finalCorrect2" class="text-leaf font-bold font-mono">০</p>
+          </div>
+          <div class="bg-brick/10 rounded-lg p-3">
+            <p class="text-xs text-ink/50 font-mono">ভুল</p>
+            <p id="finalWrong" class="text-brick font-bold font-mono">০</p>
+          </div>
+          <div class="bg-gold/10 rounded-lg p-3">
+            <p class="text-xs text-ink/50 font-mono">উপেক্ষিত</p>
+            <p id="finalSkipped" class="text-gold font-bold font-mono">০</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button type="button" onclick="document.getElementById('summaryOverlay').classList.remove('show')"
+            class="flex-1 py-2.5 rounded-lg border border-line text-ink/70 hover:bg-paper transition text-sm font-medium">
+            পর্যালোচনা করুন
+          </button>
+          <a href="/" class="flex-1 py-2.5 rounded-lg bg-ink text-white text-sm font-semibold text-center hover:bg-ink-2 transition">
+            হোমে যান
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    initAnswerLocking(document);
+
+    const questionEls = Array.from(document.querySelectorAll('.question'));
+    document.getElementById('liveTotal').textContent = questionEls.length.toLocaleString('bn-BD');
+    document.getElementById('finalTotal').textContent = questionEls.length.toLocaleString('bn-BD');
+
+    // Purely informational countdown — practice mode never auto-submits, it
+    // just lets the student see how much of their self-set time is left.
+    const practiceTimerEl = document.getElementById('practiceTimer');
+    if (practiceTimerEl) {
+      let timeLeft = parseInt(<%= (data[0] && data[0].examDuration) ? data[0].examDuration : 0 %>) * 60;
+      const countdown = setInterval(() => {
+        const minutes = Math.floor(Math.max(timeLeft, 0) / 60);
+        const seconds = Math.max(timeLeft, 0) % 60;
+        practiceTimerEl.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          practiceTimerEl.textContent = 'সময় শেষ';
+          practiceTimerEl.classList.remove('text-gold-light');
+          practiceTimerEl.classList.add('text-brick');
+        }
+        timeLeft--;
+      }, 1000);
+    }
+
+    function updateLiveScore() {
+      let correct = 0, wrong = 0, answered = 0;
+      questionEls.forEach(q => {
+        const checked = q.querySelector('input[type="radio"]:checked');
+        if (!checked) return;
+        answered++;
+        const correctAnswer = (q.dataset.correct || '').trim().toLowerCase();
+        const val = (checked.value || '').trim().toLowerCase();
+        if (val === correctAnswer) correct++; else wrong++;
+      });
+      document.getElementById('liveCorrect').textContent = correct.toLocaleString('bn-BD');
+      document.getElementById('liveWrong').textContent = wrong.toLocaleString('bn-BD');
+      document.getElementById('liveAnswered').textContent = answered.toLocaleString('bn-BD');
+      return { correct, wrong, answered };
+    }
+
+    // Reveal correct/incorrect immediately (practice mode), then the question locks.
+    document.querySelectorAll('.question input[type="radio"]').forEach(input => {
+      input.addEventListener('change', e => {
+        const parent = e.target.closest('.question');
+        const correctAnswer = (parent.dataset.correct || '').trim().toLowerCase();
+
+        parent.querySelectorAll('.omr-option').forEach(opt => opt.classList.remove('correct', 'wrong'));
+
+        parent.querySelectorAll('input[type="radio"]').forEach(radio => {
+          const option = radio.closest('.omr-option');
+          const radioValue = (radio.value || '').trim().toLowerCase();
+          if (radioValue === correctAnswer) {
+            option.classList.add('correct');
+          } else if (radio.checked && radioValue !== correctAnswer) {
+            option.classList.add('wrong');
+          }
+        });
+
+        const explanation = (parent.dataset.explanation || '').trim();
+        if (explanation) {
+          const box = parent.querySelector('.explanation-box');
+          box.querySelector('.explanation-text').textContent = explanation;
+          box.classList.add('show');
+        }
+
+        updateLiveScore();
+      });
+    });
+
+    document.getElementById('examForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const { correct, wrong, answered } = updateLiveScore();
+      const skipped = questionEls.length - answered;
+
+      document.getElementById('finalCorrect').textContent = correct.toLocaleString('bn-BD');
+      document.getElementById('finalCorrect2').textContent = correct.toLocaleString('bn-BD');
+      document.getElementById('finalWrong').textContent = wrong.toLocaleString('bn-BD');
+      document.getElementById('finalSkipped').textContent = skipped.toLocaleString('bn-BD');
+      document.getElementById('summaryOverlay').classList.add('show');
+    });
+  </script>
+</body>
+</html>

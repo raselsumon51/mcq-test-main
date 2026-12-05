@@ -1,0 +1,53 @@
+<div class="min-h-[75vh] flex items-center justify-center px-4 py-10">
+  <div class="w-full max-w-2xl">
+
+    <div class="bg-white rounded-2xl shadow-md border border-line overflow-hidden">
+      <div class="bg-ink text-white text-center py-6 relative">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold text-gold-light mb-2">
+          <i class="fas fa-file-signature"></i>
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bn-serif font-semibold">পরীক্ষার ফলাফল</h2>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- Marks obtained, seal-style -->
+        <div class="flex flex-col items-center justify-center mb-8 py-6 rounded-xl bg-paper border border-line">
+          <p class="text-xs uppercase tracking-widest text-ink/50 font-mono mb-1">প্রাপ্ত নম্বর</p>
+          <p class="font-mono text-4xl sm:text-5xl font-semibold text-ink">
+            <%= obtainedMarks %><span class="text-xl text-ink/40"> / <%= maxMarks %></span>
+          </p>
+          <% if (negativeMarks && negativeMarks !== 0) { %>
+            <p class="text-xs text-ink/50 mt-2">প্রতিটি ভুল উত্তরে <%= negativeMarks %> নম্বর কর্তন করা হয়েছে</p>
+          <% } %>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center mb-8">
+          <div class="bg-ink-50 p-4 rounded-lg">
+            <p class="text-ink/60 text-xs font-mono">মোট প্রশ্ন</p>
+            <p class="text-ink font-bold text-xl mt-1"><%= totalQuestions %></p>
+          </div>
+          <div class="bg-leaf/10 p-4 rounded-lg">
+            <p class="text-ink/60 text-xs font-mono">সঠিক</p>
+            <p class="text-leaf font-bold text-xl mt-1"><%= score %></p>
+          </div>
+          <div class="bg-brick/10 p-4 rounded-lg">
+            <p class="text-ink/60 text-xs font-mono">ভুল</p>
+            <p class="text-brick font-bold text-xl mt-1"><%= wrong %></p>
+          </div>
+          <div class="bg-gold/10 p-4 rounded-lg">
+            <p class="text-ink/60 text-xs font-mono">উপেক্ষিত</p>
+            <p class="text-gold font-bold text-xl mt-1"><%= skipped %></p>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <a href="/correct-answer/<%= examId %>"
+             class="inline-block w-full sm:w-auto bg-ink text-white px-8 py-3 rounded-xl shadow-md hover:bg-ink-2 transition font-medium">
+            ফলাফল পৃষ্ঠা দেখুন
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html class="h-full">
+<head>
+  <title>Sign Up — ExamPointBD</title>
+  <%- include('../partials/head') %>
+</head>
+<body class="h-full bg-paper">
+
+<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
+  <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+    <div class="bg-white py-8 px-6 shadow-md border border-line rounded-2xl">
+      <div class="sm:mx-auto sm:w-full sm:max-w-sm text-center">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold text-gold text-sm font-mono mb-3">EP</span>
+        <h2 class="text-2xl font-display font-semibold text-ink">Sign Up</h2>
+        <p class="text-xs text-ink/40 mt-1 mb-6">নিজের প্রস্তুতি যাচাই করা শুরু করুন</p>
+      </div>
+
+      <form class="space-y-5" action="/signup" method="POST">
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="flex items-start gap-2 rounded-lg border border-brick/30 bg-brick/10 px-4 py-3 text-sm text-brick">
+            <i class="fas fa-circle-exclamation mt-0.5"></i> <%= error %>
+          </div>
+        <% } %>
+        <div>
+          <label for="email" class="block text-sm font-medium text-ink/70">Email address</label>
+          <div class="mt-1.5">
+            <input id="email" name="email" type="email" autocomplete="email" required
+              value="<%= typeof email !== 'undefined' ? email : '' %>"
+              class="block w-full rounded-lg border border-line px-3.5 py-2.5 text-sm shadow-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium text-ink/70">Password</label>
+          <div class="mt-1.5">
+            <input id="password" name="password" type="password" autocomplete="new-password" required
+              class="block w-full rounded-lg border border-line px-3.5 py-2.5 text-sm shadow-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none">
+          </div>
+        </div>
+
+        <div>
+          <button type="submit"
+            class="flex w-full justify-center rounded-lg bg-ink px-3 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold transition">
+            Sign up
+          </button>
+        </div>
+      </form>
+
+      <p class="mt-8 text-center text-sm text-ink/50">
+        Already have an account?
+        <a href="/login" class="font-semibold text-gold hover:text-gold-light">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

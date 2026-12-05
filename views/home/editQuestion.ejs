@@ -1,0 +1,65 @@
+<div class="max-w-2xl mx-auto px-4 py-10">
+
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <p class="text-xs font-mono uppercase tracking-widest text-gold mb-1">Edit Question</p>
+      <h1 class="text-2xl font-bn-serif font-semibold text-ink"><%= exam.examName %></h1>
+      <p class="text-sm text-ink/50 mt-1">প্রশ্ন <span class="font-mono"><%= qIndex + 1 %></span></p>
+    </div>
+    <a href="/exam/<%= examId %>/manage-questions" class="text-sm text-ink/50 hover:text-ink transition">
+      <i class="fas fa-arrow-left mr-1"></i> ফিরে যান
+    </a>
+  </div>
+
+  <form action="/exam/<%= examId %>/questions/<%= qIndex %>/edit" method="POST"
+        class="bg-white rounded-xl border border-line shadow-sm p-5 sm:p-6 space-y-4">
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="flex items-start gap-2 rounded-lg border border-brick/30 bg-brick/10 px-4 py-3 text-sm text-brick">
+        <i class="fas fa-circle-exclamation mt-0.5"></i> <%= error %>
+      </div>
+    <% } %>
+
+    <div>
+      <label for="questionText" class="block text-sm font-semibold text-ink mb-2">প্রশ্ন</label>
+      <textarea class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm shadow-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none"
+        id="questionText" name="questionText" rows="3" required><%= question.text %></textarea>
+    </div>
+
+    <% const correctKey = (question.correctAnswer || '').toString().trim().toLowerCase(); %>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correctAnswer" value="a" class="h-4 w-4 accent-ink" <%= correctKey === 'a' ? 'checked' : '' %> required>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_a" value="<%= question.options.a %>" placeholder="অপশন ক" required>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correctAnswer" value="b" class="h-4 w-4 accent-ink" <%= correctKey === 'b' ? 'checked' : '' %>>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_b" value="<%= question.options.b %>" placeholder="অপশন খ" required>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correctAnswer" value="c" class="h-4 w-4 accent-ink" <%= correctKey === 'c' ? 'checked' : '' %>>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_c" value="<%= question.options.c %>" placeholder="অপশন গ" required>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="radio" name="correctAnswer" value="d" class="h-4 w-4 accent-ink" <%= correctKey === 'd' ? 'checked' : '' %>>
+        <input type="text" class="flex-1 rounded-lg border border-line px-3 py-2 text-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none" name="option_d" value="<%= question.options.d %>" placeholder="অপশন ঘ" required>
+      </div>
+    </div>
+    <p class="text-xs text-ink/40">রেডিও বাটনে ক্লিক করে সঠিক উত্তর পরিবর্তন করুন।</p>
+
+    <div>
+      <label for="explanation" class="block text-sm font-semibold text-ink mb-2">ব্যাখ্যা <span class="text-ink/40 font-normal">(ঐচ্ছিক)</span></label>
+      <textarea class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm shadow-sm focus:border-ink focus:ring-1 focus:ring-ink outline-none"
+        id="explanation" name="explanation" rows="2" placeholder="উত্তর দেখানোর সময় এই ব্যাখ্যাটি দেখানো হবে (থাকলে)"><%= question.explanation || '' %></textarea>
+    </div>
+
+    <div class="flex gap-3 pt-2">
+      <a href="/exam/<%= examId %>/manage-questions" class="flex-1 text-center py-3 rounded-lg border border-line text-ink/70 hover:bg-paper transition text-sm font-medium">
+        বাতিল
+      </a>
+      <button type="submit" class="flex-1 py-3 bg-ink text-white text-sm font-semibold rounded-xl shadow-md hover:bg-ink-2 transition">
+        পরিবর্তন সংরক্ষণ করুন
+      </button>
+    </div>
+  </form>
+</div>

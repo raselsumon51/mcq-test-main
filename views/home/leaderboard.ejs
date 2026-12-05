@@ -1,0 +1,44 @@
+<div class="flex justify-center py-12 px-4 bg-paper min-h-[70vh]">
+  <div class="w-full max-w-4xl">
+    <div class="text-center mb-8">
+      <p class="text-xs font-mono uppercase tracking-widest text-gold mb-1">Leaderboard</p>
+      <h1 class="text-2xl sm:text-3xl font-display font-bold text-ink">
+        <i class="fas fa-trophy text-gold mr-1"></i> User Scores &amp; Ranking
+      </h1>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl shadow-sm border border-line bg-white">
+      <table class="min-w-full text-sm">
+        <thead class="bg-ink text-white">
+          <tr>
+            <th class="px-6 py-3 text-center font-medium uppercase tracking-wide text-xs">Rank</th>
+            <th class="px-6 py-3 text-center font-medium uppercase tracking-wide text-xs">User Email</th>
+            <th class="px-6 py-3 text-center font-medium uppercase tracking-wide text-xs">Total Marks</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-line">
+          <% userScores.forEach(u => { %>
+            <tr class="hover:bg-paper transition-colors">
+              <td class="px-6 py-3.5 text-center">
+                <% if (u.rank <= 3) { %>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-semibold
+                    <%= u.rank === 1 ? 'bg-gold text-white' : u.rank === 2 ? 'bg-ink/70 text-white' : 'bg-brick/70 text-white' %>">
+                    <%= u.rank %>
+                  </span>
+                <% } else { %>
+                  <span class="font-mono text-ink/60"><%= u.rank %></span>
+                <% } %>
+              </td>
+              <td class="px-6 py-3.5 text-ink/80 font-mono break-all text-center"><%= u.email %></td>
+              <td class="px-6 py-3.5 text-ink font-semibold text-center font-mono"><%= u.totalScore %></td>
+            </tr>
+          <% }) %>
+          <% if (userScores.length === 0) { %>
+            <tr><td colspan="3" class="px-6 py-8 text-center text-ink/40">এখনো কোনো ফলাফল নেই।</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="min-h-[75vh] flex items-center justify-center px-4 py-10">
+  <div class="w-full max-w-lg">
+    <div class="bg-white rounded-2xl shadow-md border border-line overflow-hidden">
+      <div class="bg-ink text-white text-center p-5">
+        <p class="text-xs font-mono uppercase tracking-widest text-gold-light mb-1">Edit Exam</p>
+        <h3 class="text-xl font-bn-serif font-semibold"><%= exam.examName %></h3>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="mb-4 flex items-start gap-2 rounded-lg border border-brick/30 bg-brick/10 px-4 py-3 text-sm text-brick">
+            <i class="fas fa-circle-exclamation mt-0.5"></i> <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/exam/edit/<%= exam._id %>" method="post" class="space-y-4">
+
+          <div>
+            <label for="subjectName" class="block text-sm font-medium text-ink/70">Subject</label>
+            <input type="text" id="subjectName" name="subjectName" required value="<%= exam.subjectName %>"
+              class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm">
+          </div>
+
+          <div>
+            <label for="examName" class="block text-sm font-medium text-ink/70">Topic Name</label>
+            <input type="text" id="examName" name="examName" required value="<%= exam.examName %>"
+              class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm">
+          </div>
+
+          <div>
+            <label for="examDuration" class="block text-sm font-medium text-ink/70">Exam Duration (minutes)</label>
+            <input type="number" id="examDuration" name="examDuration" min="1" step="1" required value="<%= exam.examDuration %>"
+              class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm font-mono">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="marksPerQuestion" class="block text-sm font-medium text-ink/70">Marks / Question</label>
+              <input type="number" id="marksPerQuestion" name="marksPerQuestion" min="0" step="any" required value="<%= exam.marksPerQuestion %>"
+                class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm font-mono">
+            </div>
+            <div>
+              <label for="negativeMarks" class="block text-sm font-medium text-ink/70">Negative / Wrong</label>
+              <input type="number" id="negativeMarks" name="negativeMarks" step="any" required value="<%= exam.negativeMarks %>"
+                class="mt-1.5 block w-full px-4 py-2.5 border border-line rounded-lg shadow-sm focus:outline-none focus:ring-1 focus:ring-ink focus:border-ink text-sm font-mono">
+            </div>
+          </div>
+          <p class="text-xs text-ink/40 -mt-1">Any decimal value is accepted (e.g. 0.5, -0.25). Enter a negative number to deduct marks per wrong answer, or 0 for no negative marking.</p>
+
+          <div class="flex gap-3 pt-2">
+            <a href="/start-an-exam" class="flex-1 text-center py-3 rounded-lg border border-line text-ink/70 hover:bg-paper transition text-sm font-medium">
+              বাতিল
+            </a>
+            <button type="submit" class="flex-1 py-3 bg-ink text-white text-sm font-semibold rounded-lg shadow-md hover:bg-ink-2 transition">
+              সংরক্ষণ করুন
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
